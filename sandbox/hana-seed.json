@@ -366,6 +366,46 @@
       }
     ]
   },
+  "mockFunctionModules": {
+    "SVRS_GET_VERSION_DIRECTORY_46": {
+      "queryTable": {
+        "table": "VRSD",
+        "match": { "OBJNAME": "$OBJNAME", "OBJTYPE": "$OBJTYPE" },
+        "targetTable": "VERSION_LIST"
+      }
+    },
+    "SVRS_GET_REPS_FROM_OBJECT": {
+      "queryTable": {
+        "table": "REPOSRC",
+        "match": { "PROGNAME": "$OBJECT_NAME", "VERSNO": "$VERSNO" },
+        "altClassPoolOnObjType": "CLSD",
+        "targetTable": "REPOS_TAB",
+        "splitField": "SOURCE",
+        "mapLineTo": "LINE"
+      }
+    },
+    "BAL_LOG_CREATE": {
+      "subrc": 0,
+      "importing": { "E_LOG_HANDLE": "LOG_SANDBOX_001" }
+    },
+    "BAL_LOG_MSG_ADD_FREE_TEXT": {
+      "subrc": 0,
+      "log": { "msgty": "$I_MSGTY", "message": "$I_TEXT", "source": "BAL_LOG" }
+    },
+    "BAL_DB_SAVE": { "subrc": 0 },
+    "TMS_MGR_FORWARD_TR_REQUEST": {
+      "subrc": 0,
+      "log": { "msgty": "S", "message": "STMS Forwarded $IV_REQUEST to $IV_TARGET ($IV_TARCLI)", "source": "STMS" }
+    },
+    "TMS_MGR_IMPORT_TR_REQUEST": {
+      "subrc": 0,
+      "importing": {
+        "EV_TP_RET_CODE": 0,
+        "ES_EXCEPTION": { "TEXT": "Imported $IV_REQUEST into $IV_SYSTEM($IV_CLIENT) cleanly in HANA sandbox." }
+      },
+      "log": { "msgty": "S", "message": "STMS Import of $IV_REQUEST into $IV_SYSTEM($IV_CLIENT) succeeded (RC=0)", "source": "STMS" }
+    }
+  },
   "scenarios": [
     {
       "id": "build-task-diff",
